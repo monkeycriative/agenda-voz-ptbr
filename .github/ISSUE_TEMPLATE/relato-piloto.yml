@@ -1,0 +1,40 @@
+name: Relato de piloto / Pilot report
+description: Relate uma execução com seu agente ou um cenário que precisa melhorar.
+title: "[Piloto] "
+body:
+  - type: input
+    id: kit-version
+    attributes:
+      label: Versão do kit / Kit version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Onde rodou? / Where did you run it?
+      options:
+        - Exemplo do kit / Bundled example
+        - Agente próprio em teste / My own agent in testing
+        - Integração em CI / CI integration
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Resultado e contexto / Result and context
+      description: Conte qual cenário testou, o que aconteceu e o que conseguiu verificar. Para uma falha, inclua passos de reprodução com exemplos fictícios.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Link público da integração ou execução / Public integration or run link
+      description: Opcional. Compartilhe um link que possa ser tornado público.
+  - type: checkboxes
+    id: safe-data
+    attributes:
+      label: Dados compartilhados / Shared data
+      options:
+        - label: Usei somente dados fictícios e removi informações confidenciais.
+          required: true

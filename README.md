@@ -4,17 +4,18 @@ Suíte de regressão em português brasileiro para agentes que marcam horários.
 
 [Read in English](README.en.md)
 
-## Rodar localmente
+## Instalar e testar
 
 Use Python 3.9 ou mais recente. A demonstração local usa a biblioteca padrão, com agenda em memória e dados fictícios.
 
 ```sh
-git clone https://github.com/monkeycriative/agenda-voz-ptbr.git
-cd agenda-voz-ptbr
-python3 -m agenda_voz_ptbr
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install https://github.com/monkeycriative/agenda-voz-ptbr/releases/download/v0.2.0/agenda_voz_ptbr-0.2.0-py3-none-any.whl
+agenda-voz-ptbr
 ```
 
-Use `--json` para obter os resultados em formato legível por máquina. A saída é diferente de zero quando um cenário falha.
+Em um clone do repositório, você também pode rodar `python3 -m agenda_voz_ptbr`. Use `--json` para obter resultados legíveis por máquina. O processo termina com código 1 se algum cenário falhar.
 
 ## O que a suíte verifica
 
@@ -33,10 +34,14 @@ A suíte examina as respostas estruturadas do agente, as tentativas registradas 
 Crie uma fábrica assíncrona que receba a agenda simulada e o contexto do cenário. A fábrica entrega uma sessão com o método `turn(texto)`, que devolve um `Reply` com o estado da conversa. Faça a adaptação a partir da resposta e das chamadas de ferramenta efetivamente produzidas pelo agente.
 
 ```sh
-python3 -m agenda_voz_ptbr --agent meu_adaptador:create_session
+python -m agenda_voz_ptbr --agent meu_adaptador:create_session
 ```
 
 Veja o [contrato do adaptador e a integração com LiveKit](docs/livekit.md). A suíte padrão roda sem chaves de API. Um adaptador que chama um modelo externo exige a configuração desse modelo e pode gerar custos.
+
+## Participar do piloto
+
+Se você mantém um agente de agenda, rode a suíte nele e conte como foi a integração. Um relato reproduzível, inclusive de um caso que falhou ou de um cenário ausente, ajuda a melhorar o kit. [Roteiro do piloto](docs/piloto.md)
 
 ## Escopo
 

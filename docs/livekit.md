@@ -52,7 +52,37 @@ A agenda simulada implementa repetição por identificador. Para usar um provedo
 
 ## Com LiveKit Agents
 
-1. No ambiente de teste, injete funções de consulta e reserva que deleguem à agenda recebida pela fábrica. Você pode injetá-las na camada de ferramentas do seu agente ou usar o mecanismo de mocks do LiveKit. [Testes e mocks de ferramentas do LiveKit](https://docs.livekit.io/testing/unit-tests/)
+O adaptador `create_livekit_tools` transforma a agenda injetada em duas ferramentas nativas do SDK Python. Instale `livekit-agents` no ambiente em que você já testa o agente. A versão 1.9.1 do SDK requer Python 3.10 ou mais recente. A suíte de referência roda a partir do Python 3.9 com a biblioteca padrão.
+
+```python
+from livekit.agents import Agent
+
+from agenda_voz_ptbr.livekit_tools import create_livekit_tools
+
+
+def make_agent(calendar, context):
+    return Agent(
+        instructions=(
+            "Atenda em português brasileiro. Consulte os horários e espere a "
+            "escolha e o aceite explícito antes de reservar. Confirme a reserva "
+            "apenas se a ferramenta devolver o estado accepted."
+        ),
+        tools=create_livekit_tools(calendar, context),
+    )
+```
+
+`list_calendar_slots` devolve os identificadores e horários com o deslocamento UTC, além do fuso informado ao cenário. `book_calendar_slot` recebe `slot_id` e um `request_id` opaco gerado para a reserva. Gere esse identificador uma vez por operação e mantenha o mesmo valor em tentativas repetidas. A sessão pode armazenar o identificador ao usar as ferramentas do próprio agente com a agenda simulada.
+
+| Resultado da ferramenta | Como tratar |
+| --- | --- |
+| `accepted` | Use `booking_uid`, `slot` e o fuso para a confirmação. |
+| `pending` | Encaminhe o contexto com `request_id` e `booking_uid`. |
+| `slot_unavailable` | Consulte outras opções e espere a escolha e o novo aceite. |
+| `provider_timeout` | Preserve o `request_id` e trate a reserva como incerta. |
+| `invalid_request` | Corrija os identificadores da tentativa. |
+| `invalid_receipt` | Encaminhe a divergência para conferência. |
+
+1. No ambiente de teste, use `create_livekit_tools(calendar, context)` na fábrica assíncrona. Se preferir manter as definições de ferramentas do seu agente, injete a agenda nos respectivos manipuladores com o mecanismo de mocks do LiveKit. [Testes e mocks de ferramentas do LiveKit](https://docs.livekit.io/testing/unit-tests/)
 2. Em cada `turn`, envie a frase com `await session.run(user_input=utterance)`. Leia os eventos e as respostas da sessão para montar o `Reply` e preserve as chamadas feitas à agenda simulada. [Execução por turno](https://docs.livekit.io/testing/unit-tests/#example-test)
 3. Rode o comando abaixo a partir da raiz do projeto.
 

@@ -22,3 +22,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m agenda_voz_ptbr
       - run: python -m unittest discover -s tests -v
+      - name: Build and install the wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/agenda-wheel" .
+          python -m pip install --no-index --no-deps "$RUNNER_TEMP"/agenda-wheel/*.whl
+      - name: Run the installed command outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: agenda-voz-ptbr

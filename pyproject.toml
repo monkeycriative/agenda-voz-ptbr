@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenda-voz-ptbr"
+dynamic = ["version"]
+description = "Deterministic booking regression tests for voice agents in Brazilian Portuguese"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Impacto Soluções Digitais"}]
+dependencies = []
+
+[project.scripts]
+agenda-voz-ptbr = "agenda_voz_ptbr.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/monkeycriative/agenda-voz-ptbr"
+Issues = "https://github.com/monkeycriative/agenda-voz-ptbr/issues"
+
+[tool.setuptools]
+packages = ["agenda_voz_ptbr"]
+
+[tool.setuptools.dynamic]
+version = {attr = "agenda_voz_ptbr.__version__"}

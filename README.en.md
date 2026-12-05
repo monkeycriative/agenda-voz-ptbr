@@ -4,17 +4,18 @@ Brazilian Portuguese regression scenarios for appointment-scheduling agents. Run
 
 [Leia em português](README.md)
 
-## Run locally
+## Install and run
 
 Use Python 3.9 or newer. The local demo uses the standard library, an in-memory calendar, and synthetic data.
 
 ```sh
-git clone https://github.com/monkeycriative/agenda-voz-ptbr.git
-cd agenda-voz-ptbr
-python3 -m agenda_voz_ptbr
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install https://github.com/monkeycriative/agenda-voz-ptbr/releases/download/v0.2.0/agenda_voz_ptbr-0.2.0-py3-none-any.whl
+agenda-voz-ptbr
 ```
 
-Use `--json` for machine-readable results. The command exits with a nonzero status if a scenario fails.
+From a repository clone, you can also run `python3 -m agenda_voz_ptbr`. Use `--json` for machine-readable results. The command exits with status 1 if a scenario fails.
 
 ## Scenarios
 
@@ -33,10 +34,14 @@ The suite checks structured replies, the fake calendar's recorded attempts, and 
 Write an async session factory that receives the fake calendar and scenario context. The session exposes `turn(text)` and returns a structured `Reply`. Map replies from the actual agent output and tool activity.
 
 ```sh
-python3 -m agenda_voz_ptbr --agent my_adapter:create_session
+python -m agenda_voz_ptbr --agent my_adapter:create_session
 ```
 
 See the [adapter contract and LiveKit integration guide](docs/livekit.md). The built-in suite requires zero API keys. An adapter that calls a hosted model needs its own configuration and may incur charges.
+
+## Join the pilot
+
+Run the suite against your scheduling agent and share a reproducible report, including missing scenarios and cases that fail. English reports are welcome. [Pilot guide](docs/piloto.md#participating-in-english)
 
 ## Scope
 
